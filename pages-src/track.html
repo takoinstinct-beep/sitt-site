@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تتبع طلبي — ست SITT</title>
+<meta name="description" content="تتبعي طلبك من ست برقم الطلب ورقم التليفون.">
+<meta property="og:title" content="تتبع طلبي — ست SITT">
+<meta property="og:description" content="تتبعي طلبك من ست برقم الطلب ورقم التليفون.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sitt-site-eosin.vercel.app/track.html">
+<meta property="og:image" content="https://sitt-site-eosin.vercel.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=18">
+<script src="assets/js/theme.js?v=4"></script><script src="assets/js/dyn.js?v=1"></script><script defer src="assets/js/i18n.js?v=101"></script></head>
+<body data-page="track">
+
+<!--@header-->
+
+<main>
+<section class="info-hero"><div class="container"><span class="eyebrow-latin">TRACK ORDER</span><h1 class="display">تتبع طلبي</h1><p>اكتبي رقم الطلب ورقم الموبايل اللي طلبتي بيه.</p><div class="orn" aria-hidden="true"><i></i><b>☥</b><i></i></div></div></section>
+<section class="info-body"><div class="container narrow">
+<form id="track-form" class="track-form" autocomplete="off">
+<label>رقم الطلب<input id="t-no" dir="ltr" placeholder="ST-1001" required></label>
+<label>رقم الموبايل<input id="t-ph" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+<button class="btn" type="submit">تتبعي طلبك <span class="arr">←</span></button>
+</form>
+<p id="t-err" class="note" style="color:#a33"></p>
+<div id="t-res"></div>
+</div></section>
+</main>
+
+<!--@footer-->
+
+<script defer src="assets/js/config.js?v=2"></script><script defer src="assets/js/track.js?v=1"></script><script defer src="assets/js/main.js?v=101"></script>
+</body>
+</html>

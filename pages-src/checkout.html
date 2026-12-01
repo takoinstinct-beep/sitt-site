@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الطلب — ست SITT</title>
+<meta name="description" content="إتمام الطلب من ست — الدفع عند الاستلام.">
+<meta property="og:title" content="إتمام الطلب — ست SITT">
+<meta property="og:description" content="إتمام الطلب من ست — الدفع عند الاستلام.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sitt-site-eosin.vercel.app/checkout.html">
+<meta property="og:image" content="https://sitt-site-eosin.vercel.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css?v=18">
+<script src="assets/js/theme.js?v=4"></script><script src="assets/js/dyn.js?v=1"></script><script defer src="assets/js/i18n.js?v=101"></script></head>
+<body data-page="checkout">
+
+<!--@header-->
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <h1 class="display">خطوة أقرب لحكايتك.</h1>
+      <p>الحقيبة ١. بياناتك وعنوانك — ٢. مراجعة وتأكيد الطلب</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 40px">
+    <div class="container co-layout" id="checkout-form-wrap">
+      <form id="checkout-form" novalidate>
+        <div class="co-step">
+          <h2 class="display">١. بيانات التواصل</h2>
+          <div class="f-field">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required>
+          </div>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="fname">الاسم الأول</label>
+              <input id="fname" type="text" placeholder="اسمك الأول" required>
+            </div>
+            <div class="f-field">
+              <label for="lname">اسم العائلة</label>
+              <input id="lname" type="text" placeholder="اسم العائلة" required>
+            </div>
+          </div>
+          <div class="f-field">
+            <label for="phone">رقم الموبايل</label>
+            <input id="phone" type="tel" placeholder="01x xxxx xxxx" dir="ltr" style="text-align:right" required>
+          </div>
+        </div>
+
+        <div class="co-step">
+          <h2 class="display">٢. عنوان التوصيل</h2>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="gov">المحافظة</label>
+              <select id="gov" required>
+                <option value="">اختاري المحافظة ↓</option>
+                <option>القاهرة</option>
+                <option>الجيزة</option>
+                <option>الإسكندرية</option>
+                <option>الدقهلية</option>
+                <option>الشرقية</option>
+                <option>أسيوط</option>
+                <option>أخرى</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label for="area">المدينة / المنطقة</label>
+              <select id="area" required>
+                <option value="">اختاري منطقتك ↓</option>
+                <option>وسط البلد</option>
+                <option>مدينة نصر</option>
+                <option>المعادي</option>
+                <option>التجمع</option>
+                <option>أخرى</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-field" id="area-other-wrap" style="display:none">
+            <label for="area-other">اكتبي منطقتك</label>
+            <input id="area-other" type="text" maxlength="50" placeholder="اسم المنطقة / المدينة">
+          </div>
+          <div class="f-field">
+            <label for="addr">الشارع ورقم العمارة</label>
+            <input id="addr" type="text" placeholder="عنوان التوصيل بالتفصيل" required>
+          </div>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="floor">الدور والشقة</label>
+              <input id="floor" type="text" placeholder="الدور / رقم الشقة">
+            </div>
+            <div class="f-field">
+              <label for="mark">علامة مميزة <span class="opt">— اختياري</span></label>
+              <input id="mark" type="text" placeholder="علامة قريبة من العنوان">
+            </div>
+          </div>
+          <div class="ship-note">
+            <strong>الشحن حسب عنوانك</strong>
+            هنتأكد معاكي لتكلفة ومدة التوصيل قبل ما نجهّز الطلب.
+          </div>
+        </div>
+
+        <div class="co-step">
+          <h2 class="display">٣. طريقة الدفع المفضّلة</h2>
+          <div class="pay-opt">
+            <span>الدفع عند الاستلام</span>
+            <span class="radio" aria-hidden="true"></span>
+          </div>
+          <p style="font-size:13px; color:var(--muted); margin-top:12px">تأكيد وسيلة الدفع بيكون مع فريقنا قبل تجهيز الطلب.</p>
+          <label class="terms">
+            <input type="checkbox" required>
+            <span>قرأت <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="privacy.html" target="_blank">سياسة الخصوصية</a> وتوافق عليهم.</span>
+          </label>
+          <button class="btn co-submit" type="submit">إرسال الطلب للمراجعة <span class="arr">←</span></button>
+          <p class="form-err" id="co-err"></p>
+        </div>
+      </form>
+
+      <aside class="summary">
+        <h2 class="display">ملخص طلبك</h2>
+        <div id="co-sum-items"></div>
+        <div class="sum-rows">
+          <div class="sum-row"><span>مجموع القطع</span><span id="co-sub">١٬٦٠٠ ج.م</span></div>
+          <div class="sum-row"><span>الشحن</span><span>حسب العنوان</span></div>
+          <div class="sum-row total"><span>الإجمالي</span><span id="co-total">١٬٦٠٠ ج.م</span></div>
+        </div>
+        <p class="sum-fine">إجمالي القطع — قبل إضافة الشحن</p>
+        <p class="sum-note">طلبك بيتراجع قبل التجهيز: هنتواصل معاكي لتأكيد الشحن وتفاصيل الدفع.</p>
+        <a class="link-more" href="cart.html">تعديل الحقيبة ←</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!--@footer--><script defer src="assets/js/config.js?v=2"></script><script defer src="assets/js/areas.js?v=2"></script><script defer src="assets/js/checkout.js?v=101"></script><script defer src="assets/js/main.js?v=101"></script>
+</body>
+</html>

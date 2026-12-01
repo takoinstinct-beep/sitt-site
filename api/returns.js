@@ -5,6 +5,7 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
+  if (!(await require('../lib/ratelimit').allow(req, res, 'returns', 15, 60))) return;
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const out = b.action === 'create' ? await returnCreate(b) : await returnLookup(b.orderNo, b.phone);
