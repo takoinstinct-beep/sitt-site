@@ -241,6 +241,9 @@ input, select, textarea { font-family: inherit; }
 .dots { display: flex; gap: 7px; margin-top: 8px; }
 .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c, #ccc); border: 1px solid rgba(0,0,0,.15); }
 .dot.on { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.quick-add { display: block; width: 100%; margin-top: 10px; padding: 9px 10px; border: 1px solid var(--maroon); background: transparent; color: var(--maroon); font: inherit; font-size: 13.5px; cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.quick-add:hover, .quick-add:active { background: var(--maroon); color: var(--cream); }
+
 
 .collection-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 44px; }
 

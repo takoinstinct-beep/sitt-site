@@ -354,8 +354,30 @@
   function shopCard(p) {
     const cs = p.colors || [];
     const dots = cs.map((c, i) => '<button type="button" class="dot' + (i ? '' : ' on') + '" data-c="' + c.key + '" aria-label="' + c.name + '" style="--c:' + c.hex + '"></button>').join('');
-    return '<article class="card" data-id="' + p.id + '"><a class="card-img" href="product.html?p=' + p.id + '"><img loading="lazy" decoding="async" src="' + (cs[0] ? catImg(p, cs[0].key) : '') + '" alt="' + p.name + '">' + (p.isNew ? '<span class="badge-new">جديد</span>' : '') + '<button class="wish-heart" data-wish="' + p.id + '" aria-label="أضيفي للمفضلة">' + heartSVG + '</button></a><h3 class="card-name">' + p.name + '</h3><p class="card-price">' + money(p.price) + '</p><div class="dots">' + dots + '</div></article>';
+    const img1 = cs[0] ? catImg(p, cs[0].key) : '';
+    const img2 = cs.length > 1 ? catImg(p, cs[1].key) : '';
+    return '<article class="card" data-id="' + p.id + '"><a class="card-img" href="product.html?p=' + p.id + '"><img loading="lazy" decoding="async" src="' + img1 + '"' + (img2 ? ' data-alt="' + img2 + '"' : '') + ' alt="' + p.name + '">' + (p.isNew ? '<span class="badge-new">جديد</span>' : '') + '<button class="wish-heart" data-wish="' + p.id + '" aria-label="أضيفي للمفضلة">' + heartSVG + '</button></a><h3 class="card-name">' + p.name + '</h3><p class="card-price">' + money(p.price) + '</p><div class="dots">' + dots + '</div><button type="button" class="quick-add">أضيفي للحقيبة</button></article>';
   }
+  /* quick add-to-cart on cards: selected dot color, default size M */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest ? e.target.closest('.quick-add') : null;
+    if (!b) return;
+    e.preventDefault();
+    const card = b.closest('.card');
+    if (!card) return;
+    const id = card.getAttribute('data-id');
+    const cp = CATP.find((x) => x.id === id);
+    const on = card.querySelector('.dot.on');
+    let color = on ? (on.getAttribute('aria-label') || '') : '';
+    if (!color) color = cp && cp.colors && cp.colors[0] ? cp.colors[0].name : ((PRODUCTS[id] || {}).color || '');
+    let size = 'M';
+    if (cp && cp.sizes && cp.sizes.length && cp.sizes.indexOf('M') < 0) size = cp.sizes[0];
+    const c = getCart();
+    const ex = c.find((i) => i.id === id && i.size === size && i.color === color);
+    if (ex) ex.qty += 1; else c.push({ id, size, color, qty: 1 });
+    setCart(c);
+    toast('اتضافت للحقيبة');
+  });
   function renderShopGrid() {
     const g = document.querySelector('.grid-products');
     if (!g || !CATP.length) return;

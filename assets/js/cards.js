@@ -10,8 +10,17 @@
     var img=card.querySelector('.card-img img'); if(!img)return;
     card.querySelectorAll('.dot').forEach(function(d){d.classList.remove('on')});
     btn.classList.add('on');
+    img.removeAttribute('data-orig');
     img.setAttribute('src',url);
   }
+  document.addEventListener('mouseover',function(e){
+    var img=e.target&&e.target.closest?e.target.closest('.card .card-img img[data-alt]'):null;
+    if(img&&!img.dataset.orig){img.dataset.orig=img.getAttribute('src');img.setAttribute('src',img.getAttribute('data-alt'));}
+  });
+  document.addEventListener('mouseout',function(e){
+    var img=e.target&&e.target.closest?e.target.closest('.card .card-img img[data-alt]'):null;
+    if(img&&img.dataset.orig){img.setAttribute('src',img.dataset.orig);img.removeAttribute('data-orig');}
+  });
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('.card .dot'):null;
     if(b){e.preventDefault();e.stopPropagation();swap(b);}
