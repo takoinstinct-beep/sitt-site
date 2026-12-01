@@ -10,7 +10,7 @@
   --beige: #ece2d2;
   --beige-soft: #efe7d9;
   --ink: #2b2420;
-  --muted: #7d7268;
+  --muted: #5f554c;
   --gold: #b99b5f;
   --footer: #2d2321;
   --line: #ddd2c2;
@@ -671,4 +671,19 @@ html,body{overflow-x:clip!important}
   #cart-items, .summary { max-width: 100%; }
   .cart-layout textarea, .cart-layout input { max-width: 100%; width: 100%; }
   .summary { padding: 28px 20px; }
+}
+
+/* motion: subtle fade-up (JS adds .fu-on only when IntersectionObserver exists) */
+.fu-on{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fu-on.fu-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fu-on{opacity:1;transform:none;transition:none}}
+/* mobile sticky buy bar (product page) */
+.buybar{display:none}
+@media(max-width:720px){
+ .buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid rgba(102,44,56,.25);box-shadow:0 -4px 16px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .3s}
+ .buybar.on{transform:none}
+ .buybar b{font-size:14px;color:var(--maroon);display:block;line-height:1.3}
+ .buybar span{font-size:13px;color:var(--muted)}
+ .buybar .btn{padding:11px 18px;white-space:nowrap}
+ body[data-page="product"]{padding-bottom:70px}
 }

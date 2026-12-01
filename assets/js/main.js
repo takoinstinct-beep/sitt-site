@@ -277,6 +277,17 @@
       });
     });
     const addBtn = document.getElementById('add-to-cart');
+    if (addBtn && !document.querySelector('.buybar')) {
+      const bb = document.createElement('div');
+      bb.className = 'buybar';
+      bb.innerHTML = '<div><b></b><span></span></div><button type="button" class="btn">أضيفي للحقيبة</button>';
+      bb.querySelector('b').textContent = V.name;
+      bb.querySelector('span').textContent = V.price;
+      bb.querySelector('button').addEventListener('click', () => addBtn.click());
+      document.body.appendChild(bb);
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => bb.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)), { threshold: 0 }).observe(addBtn);
+      else bb.classList.add('on');
+    }
     if (addBtn) {
       addBtn.addEventListener('click', () => {
         const qty = parseInt(qtySpan.textContent.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)), 10) || 1;
@@ -389,6 +400,16 @@
     document.querySelectorAll('span').forEach((s) => { if (/^[٠-٩]+ قطع$/.test(s.textContent.trim())) s.textContent = arNum(list.length) + ' قطع'; });
   }
 
+  /* ---------- subtle fade-up on scroll ---------- */
+  function initMotion() {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('fu-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.card, .section-head, .story-roots .in > *, .info-hero + * > *').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('fu-on'); io.observe(el);
+    });
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     renderBagCount();
@@ -399,6 +420,7 @@
     renderCheckoutSummary();
     bindProductPage();
     bindForms();
+    initMotion();
     const y = document.querySelectorAll('[data-year]');
     y.forEach((el) => (el.textContent = '2026'));
   });
