@@ -367,7 +367,7 @@
     const dots = cs.map((c, i) => '<button type="button" class="dot' + (i ? '' : ' on') + '" data-c="' + c.key + '" aria-label="' + c.name + '" style="--c:' + c.hex + '"></button>').join('');
     const img1 = cs[0] ? catImg(p, cs[0].key) : '';
     const img2 = cs.length > 1 ? catImg(p, cs[1].key) : '';
-    return '<article class="card" data-id="' + p.id + '"><a class="card-img" href="product.html?p=' + p.id + '"><img loading="lazy" decoding="async" src="' + img1 + '"' + (img2 ? ' data-alt="' + img2 + '"' : '') + ' alt="' + p.name + '">' + (p.isNew ? '<span class="badge-new">جديد</span>' : '') + '<button class="wish-heart" data-wish="' + p.id + '" aria-label="أضيفي للمفضلة">' + heartSVG + '</button></a><h3 class="card-name">' + p.name + '</h3><p class="card-price">' + money(p.price) + '</p><div class="dots">' + dots + '</div><button type="button" class="quick-add">أضيفي للحقيبة</button></article>';
+    return '<article class="card" data-id="' + p.id + '"><a class="card-img" href="product.html?p=' + p.id + '"><img loading="lazy" decoding="async" src="' + img1 + '"' + '' + ' alt="' + p.name + '">' + (p.isNew ? '<span class="badge-new">جديد</span>' : '') + '<button class="wish-heart" data-wish="' + p.id + '" aria-label="أضيفي للمفضلة">' + heartSVG + '</button></a><h3 class="card-name">' + p.name + '</h3><p class="card-price">' + money(p.price) + '</p><div class="dots">' + dots + '</div><button type="button" class="quick-add">أضيفي للحقيبة</button></article>';
   }
   /* quick add-to-cart on cards: selected dot color, default size M */
   document.addEventListener('click', (e) => {
